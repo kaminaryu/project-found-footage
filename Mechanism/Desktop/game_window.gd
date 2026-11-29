@@ -55,6 +55,15 @@ func _setup_shared() -> void:
 	_glitch_overlay = GlitchOverlayScene.instantiate()
 	add_child(_glitch_overlay)
 	add_to_group("glitchable_window")
+	_duplicate_border_styleboxes()
+
+
+func _duplicate_border_styleboxes() -> void:
+	for style_name in [&"embedded_border", &"embedded_unfocused_border"]:
+		var style := get_theme_stylebox(style_name)
+		if style == null:
+			continue
+		add_theme_stylebox_override(style_name, style.duplicate())
 
 
 func _update_shake(delta: float) -> void:
