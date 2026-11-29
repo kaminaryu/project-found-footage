@@ -253,7 +253,7 @@ offset_left = 434.0
 offset_top = 335.0
 offset_right = 542.0
 offset_bottom = 431.0
-display_when_flag_raised = "sokoban_completed"
+display_when_flag_raised = "rerun_the_game"
 
 [node name="TaskbarArea" type="Control" parent="DesktopSkeleton" unique_id=593891721]
 custom_minimum_size = Vector2(0, 118.22)

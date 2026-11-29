@@ -2,6 +2,7 @@
 
 [ext_resource type="Script" uid="uid://rqf7aia3ytne" path="res://Mechanism/Desktop/Icons/sokoban_icon.gd" id="1_bauoq"]
 [ext_resource type="Texture2D" uid="uid://dqsoi2k4ypwbd" path="res://Assets/UI/Desktop/Icons/Sokoban64.png" id="2_8nef7"]
+[ext_resource type="PackedScene" uid="uid://b28wd28db6vja" path="res://Mechanism/Desktop/Programs/ErrorPopup.tscn" id="2_38bm2"]
 [ext_resource type="PackedScene" uid="uid://d2bve73602k66" path="res://Mechanism/Desktop/Icons/Components/desktop_icon_visuals.tscn" id="2_pc5m1"]
 [ext_resource type="PackedScene" uid="uid://djmeefab4wd08" path="res://Mechanism/Desktop/Sokoban/sokoban_exe.tscn" id="3_yfdoa"]
 
@@ -9,6 +10,7 @@
 offset_right = 108.0
 offset_bottom = 96.0
 script = ExtResource("1_bauoq")
+error_popup_scene = ExtResource("2_38bm2")
 desktop_icon_visuals = NodePath("DesktopIconVisuals")
 icon_texture = ExtResource("2_8nef7")
 icon_name = "game_final.exe"
