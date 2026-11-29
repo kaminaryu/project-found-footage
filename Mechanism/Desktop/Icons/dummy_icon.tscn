@@ -11,7 +11,9 @@ offset_bottom = 96.0
 script = ExtResource("1_o413j")
 desktop_icon_visuals = NodePath("DesktopIconVisuals")
 icon_texture = ExtResource("2_vruo6")
+icon_name = "DefaultIcon"
 program_to_run = ExtResource("3_0sk6b")
+display_when_flag_raised = "none"
 
 [node name="DesktopIconVisuals" parent="." unique_id=1524986701 instance=ExtResource("2_uwuio")]
 layout_mode = 2

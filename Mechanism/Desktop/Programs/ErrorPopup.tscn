@@ -52,7 +52,6 @@ corner_radius_bottom_left = 4
 process_mode = 3
 transparent_bg = true
 oversampling_override = 1.0
-title = "ytfutfuf"
 initial_position = 1
 size = Vector2i(459, 229)
 unresizable = true
@@ -64,6 +63,7 @@ theme_override_styles/embedded_border = ExtResource("1_epjlw")
 theme_override_styles/embedded_unfocused_border = ExtResource("2_vtsij")
 script = ExtResource("1_script")
 icon = ExtResource("2_ernbt")
+skip_open_animation = true
 metadata/_custom_type_script = "uid://c771v0yc88v3"
 
 [node name="TopBarMargin" type="MarginContainer" parent="." unique_id=1866096398]

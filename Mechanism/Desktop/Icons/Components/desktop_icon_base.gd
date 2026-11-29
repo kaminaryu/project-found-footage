@@ -28,10 +28,15 @@ extends Control
 ## Only display the icon after the given flag is raised
 @export var display_when_flag_raised: String = GameFlags.NONE_ID
 
+## Minimum number of accepted CTF flags required before this icon appears.
+## 0 means there is no CTF requirement.
+@export_range(0, 20, 1) var min_ctf_flags_solved: int = 0
+
 
 signal program_ran(program: Node)
 
 var _instantiated_prog: Node
+var _warned_unknown_display_flag := false
 
 
 @abstract func _on_program_ran(app: Node) -> void
@@ -44,7 +49,14 @@ func _validate_property(property: Dictionary) -> void:
 
 func _ready() -> void :
 	update_visuals()
+
+	if Engine.is_editor_hint():
+		return
+
 	FlagHandler.flag_raised.connect(_on_flag_raised)
+	FlagHandler.flags_cleared.connect(_refresh_visibility)
+	CtfProgress.stage_changed.connect(_on_ctf_stage_changed)
+	_refresh_visibility()
 
 
 func update_visuals() -> void :
@@ -90,8 +102,33 @@ func _get_main_window() -> DesktopWindow :
 	return node
 
 
-func _on_flag_raised(flag: GameFlags.Id) -> void :
-	var is_visibility_flag_raised = flag == GameFlags.from_id(display_when_flag_raised)
+func _on_flag_raised(_flag: GameFlags.Id) -> void :
+	_refresh_visibility()
 
-	if (is_visibility_flag_raised) :
-		pass
+
+func _on_ctf_stage_changed(_stage: int) -> void :
+	_refresh_visibility()
+
+
+func _refresh_visibility() -> void :
+	if Engine.is_editor_hint():
+		return
+
+	var can_show := true
+	var flag_id := display_when_flag_raised.strip_edges()
+
+	if not (flag_id.is_empty() or flag_id == GameFlags.NONE_ID):
+		var flag := GameFlags.from_id(flag_id)
+
+		if flag == GameFlags.Id.NONE:
+			if not _warned_unknown_display_flag:
+				_warned_unknown_display_flag = true
+				push_warning("DesktopIconBase: unknown display flag '%s' on '%s'. Hiding icon." % [display_when_flag_raised, name])
+			can_show = false
+		else:
+			can_show = FlagHandler.is_flag_raised(flag)
+
+	if can_show and min_ctf_flags_solved > 0:
+		can_show = CtfProgress.get_stage() >= min_ctf_flags_solved
+
+	visible = can_show

@@ -37,6 +37,7 @@ func collect_scrap() -> void:
 
 func start_new_game() -> void:
 	_write_save({})
+	CtfProgress.reset()
 	FlagHandler.start_new_game()
 
 

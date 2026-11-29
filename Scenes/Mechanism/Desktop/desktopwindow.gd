@@ -3,7 +3,6 @@ extends GameWindow
 
 @export var normal_wallpaper: TextureRect
 @export var EVIL_wallpaper: TextureRect
-@export var game_exe: DesktopIconBase
 @export var jumpscare_screen: ColorRect
 @export var static_sound: AudioStreamPlayer
 
@@ -13,7 +12,6 @@ func _window_ready() -> void:
 	var sokoban_finished := FlagHandler.is_flag_raised(GameFlags.Id.SOKOBAN_COMPLETED)
 
 	set_wallpaper(sokoban_finished)
-	game_exe.visible = FlagHandler.is_flag_raised(GameFlags.Id.UPLOADED_DATA_TO_PC)
 
 	if (not Engine.is_editor_hint()) :
 		initial_position = Window.WINDOW_INITIAL_POSITION_CENTER_PRIMARY_SCREEN

@@ -13,7 +13,7 @@ desktop_icon_visuals = NodePath("DesktopIconVisuals")
 icon_texture = ExtResource("2_5u4pe")
 icon_name = "homework"
 program_to_run = ExtResource("3_xxkcm")
-display_when_flag_raised = null
+display_when_flag_raised = "none"
 
 [node name="DesktopIconVisuals" parent="." unique_id=1524986701 instance=ExtResource("4_v6srl")]
 layout_mode = 2

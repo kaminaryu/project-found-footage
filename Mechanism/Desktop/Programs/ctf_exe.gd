@@ -1,7 +1,6 @@
 extends GameWindow
 
 const FLAGS_PATH := "res://Resources/Data/CTF/ctf_flags.json"
-const SAVE_PATH := "user://save.json"
 const FLAG_FORMAT := "{%s}"
 
 @export var _flag_input: LineEdit
@@ -19,12 +18,14 @@ func _window_ready() -> void:
 	var flag_example := _format_flag("...")
 	_flag_input.placeholder_text = flag_example
 
-	var saved_data := _load_save_data()
-	_flag_index = clampi(int(saved_data.get("ctf_flag_index", 0)), 0, _flags.size())
+	var saved_stage := CtfProgress.get_stage()
+	_flag_index = clampi(saved_stage, 0, _flags.size())
+
+	if _flag_index != saved_stage:
+		CtfProgress.set_stage(_flag_index)
 
 	_status.text = "Awaiting flag."
 	_refresh_ui()
-	_sync_save_progress()
 
 	_submit.pressed.connect(_on_submit_pressed)
 	_flag_input.text_submitted.connect(_on_flag_submitted)
@@ -87,23 +88,7 @@ func _refresh_ui() -> void:
 
 
 func _save_progress() -> void:
-	var saved_data := _load_save_data()
-	saved_data["ctf_flag_index"] = _flag_index
-	_save_save_data(saved_data)
-	get_tree().call_group("desktop_icon", "refresh_visibility")
-
-
-func _sync_save_progress() -> void:
-	var saved_data := _load_save_data()
-	var saved_index := int(saved_data.get("ctf_flag_index", 0))
-
-	if saved_index == _flag_index:
-		return
-
-	saved_data["ctf_flag_index"] = _flag_index
-	_save_save_data(saved_data)
-	get_tree().call_group("desktop_icon", "refresh_visibility")
-	
+	CtfProgress.set_stage(_flag_index)
 
 
 func _load_flags() -> Array:
@@ -124,28 +109,6 @@ func _load_flags() -> Array:
 				flags.append(entry)
 
 	return flags
-
-
-func _load_save_data() -> Dictionary:
-	if not FileAccess.file_exists(SAVE_PATH):
-		return {}
-
-	var file := FileAccess.open(SAVE_PATH, FileAccess.READ)
-	if file == null:
-		return {}
-
-	var parsed = JSON.parse_string(file.get_as_text())
-	file.close()
-	return parsed if parsed is Dictionary else {}
-
-
-func _save_save_data(data: Dictionary) -> void:
-	var file := FileAccess.open(SAVE_PATH, FileAccess.WRITE)
-	if file == null:
-		return
-
-	file.store_string(JSON.stringify(data))
-	file.close()
 
 
 func _format_flag(body: String) -> String:

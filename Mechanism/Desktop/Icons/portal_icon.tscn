@@ -13,6 +13,7 @@ desktop_icon_visuals = NodePath("DesktopIconVisuals")
 icon_texture = ExtResource("2_0rkpd")
 icon_name = "Portal.exe"
 program_to_run = ExtResource("3_0rkpd")
+display_when_flag_raised = "none"
 
 [node name="DesktopIconVisuals" parent="." unique_id=1524986701 instance=ExtResource("2_uw2gn")]
 layout_mode = 2
