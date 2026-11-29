@@ -4,13 +4,13 @@ extends MeshInstance3D
 
 
 func _ready() -> void :
-	if (GameMaster.is_flag_raised(&"scrap_collected")) :
+	if (FlagHandler.is_flag_raised(GameFlags.Id.SCRAP_COLLECTED)) :
 		pile.hide()
 
 
 func run(_player: Node) -> void :
 	$SfxPlayer.play();
-	if (GameMaster.is_flag_raised(&"scrap_collected")) :
+	if (FlagHandler.is_flag_raised(GameFlags.Id.SCRAP_COLLECTED)) :
 		GameMaster.show_hint("Box is empty.")
 		return
 

@@ -25,16 +25,16 @@ func _ready() -> void :
 		get_item_pivot(slot)
 
 	old_battery.queue_free() #not needed anymore (the broken battery comes out of the phone itself)
-	if (GameMaster.is_flag_raised(&"fixed_phone")) :
+	if (FlagHandler.is_flag_raised(GameFlags.Id.FIXED_PHONE)) :
 		new_battery.queue_free() #the phone is already fixed: no batteries left in the inventory
 	else :
 		InventoryManager.add_item(new_battery)
 	is_first_init = false
-	GameMaster.flag_raised.connect(_on_flag_raised)
+	FlagHandler.flag_raised.connect(_on_flag_raised)
 
 
-func _on_flag_raised(flag: StringName) -> void:
-	if flag == &"fixed_phone":
+func _on_flag_raised(flag: GameFlags.Id) -> void:
+	if flag == GameFlags.Id.FIXED_PHONE:
 		_throw_away_old_batteries()
 
 

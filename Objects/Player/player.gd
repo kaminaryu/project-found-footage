@@ -74,7 +74,7 @@ func _physics_process(delta:float)-> void:
 		update_crouch(delta)
 		update_interaction()
 
-		if GameMaster.is_flag_raised(&"fixed_phone") and Input.is_action_just_pressed("use_phone"):
+		if FlagHandler.is_flag_raised(GameFlags.Id.FIXED_PHONE) and Input.is_action_just_pressed("use_phone"):
 			use_phone()
 
 
@@ -134,7 +134,7 @@ func _process(_delta: float) -> void:
 #this is when the user use phone, the main game will freeze temporarily
 func use_phone() -> void:
 	GameMaster.freeze_main_window(true)
-	GameMaster.raise_flag(&"phone_opened")
+	FlagHandler.raise_flag(GameFlags.Id.PHONE_OPENED)
 	held_phone.visible = true
 	anim.play("open_phone")
 	await anim.animation_finished

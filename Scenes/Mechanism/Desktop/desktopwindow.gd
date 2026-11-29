@@ -10,25 +10,13 @@ extends GameWindow
 
 func _window_ready() -> void:
 	jumpscare_screen.hide()
-	var saved_data := load_data_from_saves()
-	var sokoban_finished: bool = saved_data.get("sokoban_finished", false)
-	var ctf_revealed: bool = saved_data.get("ctf_revealed", false)
+	var sokoban_finished := FlagHandler.is_flag_raised(GameFlags.Id.SOKOBAN_COMPLETED)
 
 	set_wallpaper(sokoban_finished)
-	game_exe.visible = GameMaster.is_flag_raised(&"uploaded_data_to_pc") and not ctf_revealed
+	game_exe.visible = FlagHandler.is_flag_raised(GameFlags.Id.UPLOADED_DATA_TO_PC)
 
 	if (not Engine.is_editor_hint()) :
-		initial_position = Window.WINDOW_INITIAL_POSITION_CENTER_PRIMARY_SCREEN   
-
-
-func load_data_from_saves() -> Dictionary :
-	if not FileAccess.file_exists("user://save.json"):
-		return {}
-
-	var file := FileAccess.open("user://save.json", FileAccess.READ)
-	var parsed = JSON.parse_string(file.get_as_text())
-	file.close()
-	return parsed if parsed is Dictionary else {}
+		initial_position = Window.WINDOW_INITIAL_POSITION_CENTER_PRIMARY_SCREEN
 
 
 func set_wallpaper(sokoban_finished: bool) -> void :
@@ -74,6 +62,6 @@ func eyes_jumpscare() -> void:
 	
 	static_sound.stop()
 	_on_close_requested()
-	GameMaster.raise_flag(&"desktop_jumpscare_over")
+	FlagHandler.raise_flag(GameFlags.Id.DESKTOP_JUMPSCARE_OVER)
 	GameMaster.show_hint("YOU: What... was that?")
 	_on_close_requested()

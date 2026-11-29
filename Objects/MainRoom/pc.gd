@@ -2,13 +2,13 @@ extends MeshInstance3D
 
 
 func run(_player: Node) -> void :
-	if (GameMaster.is_flag_raised(&"uploaded_data_to_pc")) :
+	if (FlagHandler.is_flag_raised(GameFlags.Id.UPLOADED_DATA_TO_PC)) :
 		GameMaster.show_hint("Data had already been uploaded.")
 		$Rejected.play()
 		return
 
-	var has_floppy := GameMaster.is_flag_raised(&"scrap_collected")
-	var has_memcard := GameMaster.is_flag_raised(&"extracted_memcard")
+	var has_floppy := FlagHandler.is_flag_raised(GameFlags.Id.SCRAP_COLLECTED)
+	var has_memcard := FlagHandler.is_flag_raised(GameFlags.Id.EXTRACTED_MEMCARD)
 
 	if (not has_floppy and not has_memcard) :
 		GameMaster.show_hint("Need the floppy disk and the memory card.")
@@ -26,5 +26,5 @@ func run(_player: Node) -> void :
 		return
 
 	$DataInserted.play()
-	GameMaster.raise_flag(&"uploaded_data_to_pc")
+	FlagHandler.raise_flag(GameFlags.Id.UPLOADED_DATA_TO_PC)
 	GameMaster.show_hint("Uploaded data from both storage devices.")

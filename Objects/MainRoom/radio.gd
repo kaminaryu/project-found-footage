@@ -10,10 +10,10 @@ var _pitch_tween: Tween
 var _haunted := false #true while the radio is playing the creepy song
 
 func _ready() -> void:
-	GameMaster.flag_raised.connect(_on_flag_raised)
+	FlagHandler.flag_raised.connect(_on_flag_raised)
 
-func _on_flag_raised(flag: StringName) -> void:
-	if flag == &"desktop_jumpscare_over":
+func _on_flag_raised(flag: GameFlags.Id) -> void:
+	if flag == GameFlags.Id.DESKTOP_JUMPSCARE_OVER:
 		_haunt()
 
 #After the sokoban the radio switches to the creepy song by itself and it drags down like a dying cassette tape

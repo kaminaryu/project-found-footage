@@ -196,7 +196,7 @@ func _check_win() -> void:
 			return
 
 	if (_level_index == FINAL_LEVEL_INDEX) :
-		GameMaster.raise_flag(&"sokoban_completed")
+		FlagHandler.raise_flag(GameFlags.Id.SOKOBAN_COMPLETED)
 		jumpscare()
 
 	_won = true
@@ -210,8 +210,6 @@ func _cell_center(cell: Vector2i) -> Vector2:
 
 
 func jumpscare() -> void :
-	set_desktop_flags()
-
 	var window := _find_parent_window()
 	if window == null:
 		return
@@ -232,27 +230,3 @@ func _find_parent_window() -> Window:
 		node = node.get_parent()
 
 	return null
-
-
-func set_desktop_flags() -> void :
-	var saved_data := load_data()
-
-	saved_data["sokoban_finished"] = true
-
-	save_data(saved_data)
-
-
-func save_data(data: Dictionary) -> void:
-	var file := FileAccess.open("user://save.json", FileAccess.WRITE)
-	file.store_string(JSON.stringify(data))
-	file.close()
-
-
-func load_data() -> Dictionary:
-	if not FileAccess.file_exists("user://save.json"):
-		return {}
-
-	var file := FileAccess.open("user://save.json", FileAccess.READ)
-	var parsed = JSON.parse_string(file.get_as_text())
-	file.close()
-	return parsed if parsed is Dictionary else {}

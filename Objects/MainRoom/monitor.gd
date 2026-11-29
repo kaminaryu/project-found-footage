@@ -14,7 +14,7 @@ func run(_player: Node) -> void:
 		return
 
 	GameMaster.freezing_main_window.emit(true)
-	GameMaster.raise_flag(&"monitor_opened")
+	FlagHandler.raise_flag(GameFlags.Id.MONITOR_OPENED)
 
 	desktop_win = desktop_window_scene.instantiate()
 	add_child(desktop_win)

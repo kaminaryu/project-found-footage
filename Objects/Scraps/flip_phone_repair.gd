@@ -7,7 +7,7 @@ extends Node3D
 func _ready() -> void :
 	battery_slot.part_attached.connect(_on_part_attached)
 	cover_slot.part_attached.connect(_on_part_attached)
-	if(GameMaster.is_flag_raised(&"fixed_phone")):
+	if(FlagHandler.is_flag_raised(GameFlags.Id.FIXED_PHONE)):
 		queue_free() 
 
 
@@ -24,5 +24,5 @@ func _check_fixed() -> void :
 
 	if (battery is PlaceablePart and (battery as PlaceablePart).fixes_phone) :
 		GameMaster.show_hint("Flip Phone fixed. Press %s to use it." % KeybindSettings.get_action_key_label(&"use_phone"))
-		GameMaster.raise_flag(&"fixed_phone")
+		FlagHandler.raise_flag(GameFlags.Id.FIXED_PHONE)
 		queue_free() #this will leave the workbench when player takes it

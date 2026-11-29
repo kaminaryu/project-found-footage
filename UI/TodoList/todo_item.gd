@@ -5,7 +5,7 @@ const TEXT_COLOR := Color("#e8f0ff")
 const DIM_COLOR := Color("#6f7f9f")
 const DONE_COLOR := Color("#69d98c")
 
-var flag: StringName = &""
+var flag: GameFlags.Id = GameFlags.Id.NONE
 var completed := false
 
 @onready var check_label: Label = $Check
@@ -14,7 +14,7 @@ var completed := false
 var _text := ""
 
 
-func setup(text: String, task_flag: StringName, done: bool) -> void:
+func setup(text: String, task_flag: GameFlags.Id, done: bool) -> void:
 	_text = text
 	flag = task_flag
 	completed = done

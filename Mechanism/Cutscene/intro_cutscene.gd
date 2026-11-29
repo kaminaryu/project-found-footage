@@ -128,7 +128,7 @@ func _on_finished(conversation: String) -> void:
 	# dialogue.gd lets the player move whenever any conversation ends, but the customer
 	# may still be walking out: keep the player still until the cutscene is really over.
 	GameMaster.freeze_player(true)
-	GameMaster.raise_flag(&"intro_completed")
+	FlagHandler.raise_flag(GameFlags.Id.INTRO_COMPLETED)
 
 	while _customer_busy:   # let him finish walking out first
 		await get_tree().process_frame
@@ -139,7 +139,7 @@ func skip() -> void:
 	if not _running:
 		return
 	Dialogue.stop()
-	GameMaster.raise_flag(&"intro_completed")
+	FlagHandler.raise_flag(GameFlags.Id.INTRO_COMPLETED)
 	_end()
 
 func _end() -> void:

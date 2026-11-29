@@ -89,22 +89,18 @@ func _refresh_ui() -> void:
 func _save_progress() -> void:
 	var saved_data := _load_save_data()
 	saved_data["ctf_flag_index"] = _flag_index
-	saved_data["ctf_complete"] = not _flags.is_empty() and _flag_index >= _flags.size()
 	_save_save_data(saved_data)
 	get_tree().call_group("desktop_icon", "refresh_visibility")
 
 
 func _sync_save_progress() -> void:
 	var saved_data := _load_save_data()
-	var should_complete := not _flags.is_empty() and _flag_index >= _flags.size()
 	var saved_index := int(saved_data.get("ctf_flag_index", 0))
-	var saved_complete := bool(saved_data.get("ctf_complete", false))
 
-	if saved_index == _flag_index and saved_complete == should_complete:
+	if saved_index == _flag_index:
 		return
 
 	saved_data["ctf_flag_index"] = _flag_index
-	saved_data["ctf_complete"] = should_complete
 	_save_save_data(saved_data)
 	get_tree().call_group("desktop_icon", "refresh_visibility")
 	
@@ -172,5 +168,5 @@ func handle_demo_end() -> void :
 	await get_tree().create_timer(1.0).timeout
 
 	GameMaster.freeze_main_window(true)
-	GameMaster.raise_flag(&"ctf_completed")
+	FlagHandler.raise_flag(GameFlags.Id.CTF_COMPLETED)
 	

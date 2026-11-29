@@ -5,7 +5,7 @@ func _ready() -> void :
 
 
 func _process(delta: float) -> void :
-	if (GameMaster.is_flag_raised(&"ctf_completed")) :
+	if (FlagHandler.is_flag_raised(GameFlags.Id.CTF_COMPLETED)) :
 		show()
 		GameMaster.freeze_main_window(true)
 

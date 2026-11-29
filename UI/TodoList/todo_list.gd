@@ -22,14 +22,14 @@ func _ready() -> void:
 	_expanded = start_expanded
 	_validate_data()
 
-	GameMaster.flag_raised.connect(_on_flag_raised)
-	GameMaster.flags_cleared.connect(_on_flags_cleared)
+	FlagHandler.flag_raised.connect(_on_flag_raised)
+	FlagHandler.flags_cleared.connect(_on_flags_cleared)
 
 	_refresh(false)
 
 
 
-func _on_flag_raised(flag: StringName) -> void:
+func _on_flag_raised(flag: GameFlags.Id) -> void:
 	if not _uses_flag(flag):
 		return
 
@@ -72,7 +72,7 @@ func _show_task(animate: bool) -> void:
 func _update_task() -> void:
 	for row in _rows:
 		if is_instance_valid(row):
-			row.set_completed(GameMaster.is_flag_raised(row.flag))
+			row.set_completed(FlagHandler.is_flag_raised(row.flag))
 
 
 func _apply_current_task() -> void:
@@ -122,10 +122,11 @@ func _apply_current_task() -> void:
 	_fit()
 
 
-func _add_row(text: String, flag: StringName) -> void:
+func _add_row(text: String, flag: String) -> void:
 	var row := ITEM_SCENE.instantiate() as TodoItem
+	var flag_id := GameFlags.from_id(flag)
 	task_list.add_child(row)
-	row.setup(text, flag, GameMaster.is_flag_raised(flag))
+	row.setup(text, flag_id, FlagHandler.is_flag_raised(flag_id))
 	_rows.append(row)
 
 
@@ -156,17 +157,21 @@ func _is_task_complete(task: TodoTask) -> bool:
 		return true
 
 	if task.subtasks.is_empty():
-		return task.flag != &"" and GameMaster.is_flag_raised(task.flag)
+		var flag := GameFlags.from_id(task.flag)
+		return flag != GameFlags.Id.NONE and FlagHandler.is_flag_raised(flag)
 
 	for sub in task.subtasks:
-		if sub == null or sub.flag == &"" or not GameMaster.is_flag_raised(sub.flag):
+		if sub == null:
+			return false
+		var sub_flag := GameFlags.from_id(sub.flag)
+		if sub_flag == GameFlags.Id.NONE or not FlagHandler.is_flag_raised(sub_flag):
 			return false
 
 	return true
 
 
-func _uses_flag(flag: StringName) -> bool:
-	if flag == &"":
+func _uses_flag(flag: GameFlags.Id) -> bool:
+	if flag == GameFlags.Id.NONE:
 		return false
 
 	for task in _tasks():
@@ -174,11 +179,11 @@ func _uses_flag(flag: StringName) -> bool:
 			continue
 
 		if task.subtasks.is_empty():
-			if task.flag == flag:
+			if GameFlags.from_id(task.flag) == flag:
 				return true
 		else:
 			for sub in task.subtasks:
-				if sub != null and sub.flag == flag:
+				if sub != null and GameFlags.from_id(sub.flag) == flag:
 					return true
 
 	return false
@@ -201,12 +206,12 @@ func _validate_data() -> void:
 			push_warning("TodoList: empty task entry.")
 			continue
 
-		if not task.subtasks.is_empty() and task.flag != &"":
+		if not task.subtasks.is_empty() and GameFlags.from_id(task.flag) != GameFlags.Id.NONE:
 			push_warning("TodoList: '%s' has a flag and subtasks; the flag is ignored." % task.text)
 
-		if task.subtasks.is_empty() and task.flag == &"":
+		if task.subtasks.is_empty() and GameFlags.from_id(task.flag) == GameFlags.Id.NONE:
 			push_warning("TodoList: '%s' has no flag and no subtasks, so it can never complete." % task.text)
 
 		for sub in task.subtasks:
-			if sub == null or sub.flag == &"":
+			if sub == null or GameFlags.from_id(sub.flag) == GameFlags.Id.NONE:
 				push_warning("TodoList: '%s' has a subtask with no flag." % task.text)

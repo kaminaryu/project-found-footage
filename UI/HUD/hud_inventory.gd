@@ -20,11 +20,11 @@ var _borders: Array[StyleBoxFlat] = []     #one border per slot, so we can recol
 
 
 func _ready() -> void:
-	GameMaster.flag_raised.connect(_on_flag_raised)
+	FlagHandler.flag_raised.connect(_on_flag_raised)
 	_rebuild()
 
 
-func _on_flag_raised(_flag: StringName) -> void:
+func _on_flag_raised(_flag: GameFlags.Id) -> void:
 	_rebuild()   #a flag may add a slot (scraps collected, phone fixed) or remove one (placed)
 
 
@@ -32,9 +32,13 @@ func _on_flag_raised(_flag: StringName) -> void:
 func _current_items() -> Array[HudItem]:
 	var list: Array[HudItem] = []
 	for item in items:
-		if item == null or not GameMaster.is_flag_raised(item.show_flag):
+		if item == null:
+			continue
+		var show_flag := GameFlags.from_id(item.show_flag)
+		if show_flag == GameFlags.Id.NONE or not FlagHandler.is_flag_raised(show_flag):
 			continue   #not collected yet
-		if item.place_flag != &"" and GameMaster.is_flag_raised(item.place_flag):
+		var place_flag := GameFlags.from_id(item.place_flag)
+		if place_flag != GameFlags.Id.NONE and FlagHandler.is_flag_raised(place_flag):
 			continue   #already placed on the workbench
 		list.append(item)
 	return list
@@ -165,7 +169,7 @@ func _unhandled_input(event: InputEvent) -> void:
 	elif event.is_action_pressed("place_item"):
 		var item := list[selected]
 		if _can_place(item):
-			GameMaster.raise_flag(item.place_flag)   #the workbench hears this and shows the device
+			FlagHandler.raise_flag(GameFlags.from_id(item.place_flag))   #the workbench hears this and shows the device
 			_play_place_sound()
 			GameMaster.show_hint("You placed the %s on the workbench." % item.display_name)
 
@@ -180,7 +184,7 @@ func _process(_delta: float) -> void:
 
 
 func _can_place(item: HudItem) -> bool:
-	return item.place_flag != &"" and _looking_at_workbench()
+	return GameFlags.from_id(item.place_flag) != GameFlags.Id.NONE and _looking_at_workbench()
 
 
 func _looking_at_workbench() -> bool:

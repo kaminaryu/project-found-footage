@@ -24,14 +24,27 @@ extends Control
 
 @export var program_to_run: PackedScene
 
+@export_group("Visibility")
+## Only display the icon after the given flag is raised
+@export var display_when_flag_raised: String = GameFlags.NONE_ID
+
 
 signal program_ran(program: Node)
 
 var _instantiated_prog: Node
 
 
+@abstract func _on_program_ran(app: Node) -> void
+
+
+# Make the export var have dropdown as input instead of raw string
+func _validate_property(property: Dictionary) -> void:
+	GameFlags.apply_editor_hint(property, ["display_when_flag_raised"])
+
+
 func _ready() -> void :
 	update_visuals()
+	FlagHandler.flag_raised.connect(_on_flag_raised)
 
 
 func update_visuals() -> void :
@@ -77,4 +90,8 @@ func _get_main_window() -> DesktopWindow :
 	return node
 
 
-@abstract func _on_program_ran(app: Node) -> void
+func _on_flag_raised(flag: GameFlags.Id) -> void :
+	var is_visibility_flag_raised = flag == GameFlags.from_id(display_when_flag_raised)
+
+	if (is_visibility_flag_raised) :
+		pass

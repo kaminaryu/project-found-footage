@@ -1,16 +1,20 @@
+@tool
 class_name PartSlot
 extends Node3D
 
 signal part_attached(part: Node3D)
 
 @export var accepted_type: StringName
-@export var extraction_flag: StringName
+@export var extraction_flag: String = GameFlags.NONE_ID
 
 var attached_part: Node3D
 var attached_transform := Transform3D.IDENTITY
 
 
 func _ready() -> void :
+	if Engine.is_editor_hint():
+		return
+
 	attached_part = find_attached_part()
 
 	if (attached_part != null) :
@@ -85,5 +89,10 @@ func _on_child_exiting(node: Node) -> void :
 
 	attached_part = null
 
-	if (extraction_flag != &"" and node.is_in_group("inventory_items")) :
-		GameMaster.raise_flag(extraction_flag)
+	var flag := GameFlags.from_id(extraction_flag)
+	if (flag != GameFlags.Id.NONE and node.is_in_group("inventory_items")) :
+		FlagHandler.raise_flag(flag)
+
+
+func _validate_property(property: Dictionary) -> void:
+	GameFlags.apply_editor_hint(property, ["extraction_flag"])

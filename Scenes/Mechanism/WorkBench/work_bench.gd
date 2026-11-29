@@ -35,7 +35,7 @@ func _ready() -> void :
 	_update_put_down_button()
 	_update_exit_hints()
 	_update_scraps()
-	GameMaster.flag_raised.connect(_on_flag_raised)
+	FlagHandler.flag_raised.connect(_on_flag_raised)
 	selected_object_container.child_exiting_tree.connect(_on_selected_object_left)
 
 	if (start_inactive) :
@@ -57,9 +57,9 @@ func _update_exit_hints() -> void:
 
 ## Which device on the workbench table belongs to which "placed" flag (raised with P).
 const DEVICE_FLAGS := {
-	"FloppyDisk": &"placed_floppy",
-	"FlipPhone": &"placed_phone",
-	"Camera": &"placed_camera",
+	"FloppyDisk": GameFlags.Id.PLACED_FLOPPY,
+	"FlipPhone": GameFlags.Id.PLACED_PHONE,
+	"Camera": GameFlags.Id.PLACED_CAMERA,
 }
 
 func _update_scraps() -> void: #each device only appears on the workbench once the player placed it with P
@@ -67,12 +67,12 @@ func _update_scraps() -> void: #each device only appears on the workbench once t
 		var device := placed_objects_container.get_node_or_null(device_name) as Node3D
 		if device == null:
 			continue #e.g. the phone after it was fixed
-		var placed := GameMaster.is_flag_raised(DEVICE_FLAGS[device_name])
+		var placed := FlagHandler.is_flag_raised(DEVICE_FLAGS[device_name])
 		device.visible = placed
 		device.process_mode = Node.PROCESS_MODE_INHERIT if placed else Node.PROCESS_MODE_DISABLED
 	placed_objects_container.layout_children()
 
-func _on_flag_raised(flag:StringName) -> void:
+func _on_flag_raised(flag: GameFlags.Id) -> void:
 	if flag in DEVICE_FLAGS.values():
 		_update_scraps()
 
@@ -100,7 +100,7 @@ func activate() -> void :
 	_update_put_down_button()
 
 	is_active = true
-	GameMaster.raise_flag(&"workbench_opened")
+	FlagHandler.raise_flag(GameFlags.Id.WORKBENCH_OPENED)
 	await _fade_to(0.0)
 	is_transitioning = false
 

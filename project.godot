@@ -11,6 +11,7 @@ config_version=5
 [application]
 
 config/name="Project: Found Footage"
+config/tags=PackedStringArray("halfhouse")
 run/main_scene="uid://brqscmg7p4w07"
 config/features=PackedStringArray("4.7", "Forward Plus")
 boot_splash/bg_color=Color(0, 0, 0, 1)
@@ -25,6 +26,7 @@ buses/default_bus_layout="uid://d36cwm7ho7un1"
 
 InventoryManager="*uid://cb8w2m4mgnqaq"
 Dialogue="*res://addons/vhs_dialogue/dialogue.tscn"
+FlagHandler="*res://Autoload/flag_handler.gd"
 GameMaster="*uid://da8bqf5axejuv"
 DisplaySettings="*res://Autoload/display_settings.gd"
 KeybindSettings="*res://Autoload/keybind_settings.gd"
