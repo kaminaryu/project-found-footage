@@ -56,7 +56,7 @@ func _unhandled_key_input(event: InputEvent) -> void:
 	if not _is_open:
 		return
 
-	if event.is_action_pressed("ui_cancel") or (event is InputEventKey and event.keycode == KEY_ESCAPE):
+	if event.is_action_pressed("ui_cancel") or event.is_action_pressed("quit") :
 		close()
 
 	get_viewport().set_input_as_handled()

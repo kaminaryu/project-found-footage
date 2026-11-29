@@ -194,11 +194,8 @@ layout_mode = 2
 [node name="Label" parent="MarginContainer/VBoxContainer/Buttons/Resume" index="1" unique_id=1652507557]
 text = "resume"
 
-[node name="Settings" parent="MarginContainer/VBoxContainer/Buttons" instance=ExtResource("3_mux1j")]
+[node name="Settings" parent="MarginContainer/VBoxContainer/Buttons" unique_id=595171418 instance=ExtResource("3_mux1j")]
 layout_mode = 2
-
-[node name="Label" parent="MarginContainer/VBoxContainer/Buttons/Settings" index="1"]
-text = "settings"
 
 [node name="Exit" parent="MarginContainer/VBoxContainer/Buttons" unique_id=157554636 instance=ExtResource("3_mux1j")]
 layout_mode = 2
@@ -209,12 +206,12 @@ text = "exit to main menu"
 [node name="Transition" type="AnimationPlayer" parent="." unique_id=1719839414]
 libraries/ = SubResource("AnimationLibrary_0km3y")
 
-[node name="SettingsScreen" parent="." instance=ExtResource("4_settings")]
-visible = false
+[node name="SettingsScreen" parent="." unique_id=641069221 instance=ExtResource("4_settings")]
 process_mode = 3
+visible = false
+layout_mode = 1
 
 [connection signal="pressed" from="MarginContainer/VBoxContainer/Buttons/Resume/Label" to="." method="_on_resume_pressed"]
-[connection signal="pressed" from="MarginContainer/VBoxContainer/Buttons/Settings/Label" to="." method="_on_settings_pressed"]
 [connection signal="pressed" from="MarginContainer/VBoxContainer/Buttons/Exit/Label" to="." method="_on_exit_pressed"]
 
 [editable path="MarginContainer/VBoxContainer/Buttons/Resume"]
