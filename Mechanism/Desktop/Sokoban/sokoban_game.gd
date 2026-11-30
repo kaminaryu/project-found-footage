@@ -6,11 +6,12 @@ const BOX_OFF_GOAL := Color(0.9, 0.55, 0.2)
 const BOX_ON_GOAL := Color(0.35, 0.85, 0.4)
 const FINAL_LEVEL_INDEX := 3
 
-@export var play_area_size := Vector2(640.0, 352.0)
+@export var play_area_control: Control
 
 @onready var _levels_root: Node2D = $Levels
 @onready var _level_label: Label = $LevelLabel
 @onready var _win_label: Label = $WinLabel
+@onready var _play_area_reference: ReferenceRect = $ReferenceRect
 
 var _level_index := 3
 var _terrain: TileMapLayer
@@ -30,7 +31,9 @@ var _level_states: Array[Dictionary] = []
 func _ready() -> void:
 	for level in _levels_root.get_children():
 		_level_states.append(_capture_initial_state(level))
+	_update_play_area_reference()
 	load_level(0)
+	get_viewport().size_changed.connect(_on_viewport_size_changed)
 
 
 func try_move(dir: Vector2i) -> void:
@@ -62,7 +65,7 @@ func try_move(dir: Vector2i) -> void:
 
 
 func undo() -> void:
-	if _undo.is_empty():
+	if (not can_undo()) :
 		return
 
 	var state: Dictionary = _undo.pop_back()
@@ -73,6 +76,10 @@ func undo() -> void:
 	_snap_all()
 	_update_box_tints()
 	state_changed.emit(false)
+
+
+func can_undo() -> bool :
+	return not _undo.is_empty()
 
 
 func next_level() -> void:
@@ -144,7 +151,44 @@ func _center_level(level: Node2D) -> void:
 	if not has_bounds:
 		return
 
-	level.global_position += play_area_size * 0.5 - bounds.get_center()
+	var target := to_global(_play_area_rect().get_center())
+	level.global_position += target - bounds.get_center()
+
+
+func _play_area_rect() -> Rect2:
+	var viewport_size := get_viewport_rect().size
+	var bottom_inset := 0.0
+	var control := _resolve_play_area_control()
+	if control != null:
+		bottom_inset = control.size.y
+		if bottom_inset <= 0.0:
+			bottom_inset = -control.offset_top
+		bottom_inset = maxf(bottom_inset, 0.0)
+
+	return Rect2(Vector2.ZERO, Vector2(viewport_size.x, maxf(viewport_size.y - bottom_inset, 0.0)))
+
+
+func _resolve_play_area_control() -> Control:
+	if play_area_control == null:
+		play_area_control = get_node_or_null("../SokobanGameControl") as Control
+	return play_area_control
+
+
+func _update_play_area_reference() -> void:
+	if _play_area_reference == null:
+		return
+
+	var area := _play_area_rect()
+	_play_area_reference.position = area.position
+	_play_area_reference.size = area.size
+
+
+func _on_viewport_size_changed() -> void:
+	if _levels_root == null or _level_index < 0 or _level_index >= _levels_root.get_child_count():
+		return
+
+	_update_play_area_reference()
+	_center_level(_levels_root.get_child(_level_index))
 
 
 func _capture_initial_state(level: Node2D) -> Dictionary:

@@ -1,23 +1,23 @@
 [gd_scene format=3 uid="uid://dyo14jwsyibt0"]
 
-[ext_resource type="Script" uid="uid://c2oriqeni18c2" path="res://Scenes/Mechanism/Desktop/desktopwindow.gd" id="1_ih84g"]
-[ext_resource type="Texture2D" uid="uid://bgy1fc55dq437" path="res://Assets/UI/Desktop/DesktopWallpaper.png" id="2_oflmd"]
-[ext_resource type="Texture2D" uid="uid://3oeh2epjap3h" path="res://Assets/UI/Desktop/DesktopWallpaperEVIL.png" id="3_kp0gs"]
-[ext_resource type="Script" uid="uid://bcpi6wrhl6u17" path="res://Scenes/Mechanism/Desktop/desktop_icons_field.gd" id="5_nu7vc"]
-[ext_resource type="Texture2D" uid="uid://boh6jtja6le16" path="res://Assets/UI/Desktop/Icons/computer64.png" id="6_olv04"]
-[ext_resource type="AudioStream" uid="uid://b026f3npa2b1i" path="res://Assets/Audios/Recordings/Audio-001.wav" id="7_olv04"]
-[ext_resource type="AudioStream" uid="uid://dgkkaywvh4r66" path="res://Assets/Audios/Recordings/Audio-002.wav" id="8_6b82k"]
-[ext_resource type="AudioStream" uid="uid://bi7q1rb5bew8e" path="res://Assets/Audios/Recordings/Audio-003.wav" id="9_0muut"]
-[ext_resource type="Texture2D" uid="uid://do5m6poe7jobb" path="res://Assets/UI/Desktop/Icons/Trash64.png" id="10_kp0gs"]
-[ext_resource type="PackedScene" uid="uid://dtog00hhlxro3" path="res://Mechanism/Desktop/Icons/portal_icon.tscn" id="13_kp0gs"]
-[ext_resource type="PackedScene" uid="uid://dn2oyjcg4sisv" path="res://Mechanism/Desktop/Icons/sokoban_icon.tscn" id="15_6b82k"]
-[ext_resource type="Script" uid="uid://cwkibkkw0b3lb" path="res://Mechanism/Desktop/window_drag_handle.gd" id="15_drag"]
-[ext_resource type="PackedScene" uid="uid://cef58qrpg5ofx" path="res://Mechanism/Desktop/Icons/dummy_icon.tscn" id="15_olv04"]
-[ext_resource type="PackedScene" uid="uid://cv2m7v210uq3n" path="res://Mechanism/Desktop/Icons/text_reader_icon.tscn" id="15_t60eu"]
-[ext_resource type="PackedScene" uid="uid://d08bvwdrdeeme" path="res://Mechanism/Desktop/Icons/file_explorer_icon.tscn" id="16_olv04"]
-[ext_resource type="Texture2D" uid="uid://bgjo7muwiv8t1" path="res://Assets/UI/Desktop/JumpscareEyes.png" id="18_6b82k"]
-[ext_resource type="AudioStream" uid="uid://fk8gewtr2yuk" path="res://Assets/Audios/SFX/Novakia/tv_static.wav" id="19_0muut"]
-[ext_resource type="PackedScene" uid="uid://do4tkxjp6bml1" path="res://Mechanism/Desktop/Icons/audio_icon.tscn" id="19_nu7vc"]
+[ext_resource type="Script" uid="uid://c2oriqeni18c2" path="res://Scenes/Mechanism/Desktop/desktop_window.gd" id="1_tqmcr"]
+[ext_resource type="Texture2D" uid="uid://bgy1fc55dq437" path="res://Assets/UI/Desktop/DesktopWallpaper.png" id="2_uvbep"]
+[ext_resource type="Texture2D" uid="uid://3oeh2epjap3h" path="res://Assets/UI/Desktop/DesktopWallpaperEVIL.png" id="3_2hguy"]
+[ext_resource type="Script" uid="uid://cwkibkkw0b3lb" path="res://Mechanism/Desktop/window_drag_handle.gd" id="4_0eubg"]
+[ext_resource type="Script" uid="uid://bcpi6wrhl6u17" path="res://Scenes/Mechanism/Desktop/desktop_icons_field.gd" id="5_ahwul"]
+[ext_resource type="PackedScene" uid="uid://do4tkxjp6bml1" path="res://Mechanism/Desktop/Icons/audio_icon.tscn" id="6_vp2j3"]
+[ext_resource type="AudioStream" uid="uid://b026f3npa2b1i" path="res://Assets/Audios/Recordings/Audio-001.wav" id="7_ujo1l"]
+[ext_resource type="AudioStream" uid="uid://dgkkaywvh4r66" path="res://Assets/Audios/Recordings/Audio-002.wav" id="8_j21kp"]
+[ext_resource type="AudioStream" uid="uid://bi7q1rb5bew8e" path="res://Assets/Audios/Recordings/Audio-003.wav" id="9_56b61"]
+[ext_resource type="PackedScene" uid="uid://cv2m7v210uq3n" path="res://Mechanism/Desktop/Icons/text_reader_icon.tscn" id="10_ndbqf"]
+[ext_resource type="PackedScene" uid="uid://cef58qrpg5ofx" path="res://Mechanism/Desktop/Icons/dummy_icon.tscn" id="11_hxtct"]
+[ext_resource type="Texture2D" uid="uid://boh6jtja6le16" path="res://Assets/UI/Desktop/Icons/computer64.png" id="12_vh60h"]
+[ext_resource type="Texture2D" uid="uid://do5m6poe7jobb" path="res://Assets/UI/Desktop/Icons/Trash64.png" id="13_6ayue"]
+[ext_resource type="PackedScene" uid="uid://d08bvwdrdeeme" path="res://Mechanism/Desktop/Icons/file_explorer_icon.tscn" id="14_1cdrq"]
+[ext_resource type="PackedScene" uid="uid://dn2oyjcg4sisv" path="res://Mechanism/Desktop/Icons/sokoban_icon.tscn" id="15_cveie"]
+[ext_resource type="PackedScene" uid="uid://dtog00hhlxro3" path="res://Mechanism/Desktop/Icons/portal_icon.tscn" id="16_k6fot"]
+[ext_resource type="Texture2D" uid="uid://bgjo7muwiv8t1" path="res://Assets/UI/Desktop/JumpscareEyes.png" id="17_nd20g"]
+[ext_resource type="AudioStream" uid="uid://fk8gewtr2yuk" path="res://Assets/Audios/SFX/Novakia/tv_static.wav" id="18_7mynf"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_0yitp"]
 bg_color = Color(1, 0, 0, 1)
@@ -42,14 +42,14 @@ corner_radius_bottom_right = 32
 corner_radius_bottom_left = 32
 
 [node name="DesktopWindow" type="Window" unique_id=294532780 node_paths=PackedStringArray("normal_wallpaper", "EVIL_wallpaper", "jumpscare_screen", "static_sound")]
+gui_embed_subwindows = true
 oversampling_override = 1.0
 initial_position = 1
 size = Vector2i(1280, 960)
 unresizable = true
 always_on_top = true
 sharp_corners = true
-gui_embed_subwindows = true
-script = ExtResource("1_ih84g")
+script = ExtResource("1_tqmcr")
 normal_wallpaper = NodePath("Wallpaper")
 EVIL_wallpaper = NodePath("WallpaperEVIL")
 jumpscare_screen = NodePath("JumpscareScreen")
@@ -63,7 +63,7 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
-texture = ExtResource("2_oflmd")
+texture = ExtResource("2_uvbep")
 stretch_mode = 5
 
 [node name="WallpaperEVIL" type="TextureRect" parent="." unique_id=64128670]
@@ -73,7 +73,7 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
-texture = ExtResource("3_kp0gs")
+texture = ExtResource("3_2hguy")
 stretch_mode = 5
 
 [node name="DesktopSkeleton" type="VBoxContainer" parent="." unique_id=621559069]
@@ -86,7 +86,7 @@ grow_vertical = 2
 [node name="TopBar" type="PanelContainer" parent="DesktopSkeleton" unique_id=478386382]
 visible = false
 layout_mode = 2
-script = ExtResource("15_drag")
+script = ExtResource("4_0eubg")
 
 [node name="MarginContainer" type="MarginContainer" parent="DesktopSkeleton/TopBar" unique_id=392474075]
 layout_mode = 2
@@ -113,7 +113,7 @@ theme_override_constants/margin_left = 32
 theme_override_constants/margin_top = 32
 theme_override_constants/margin_right = 32
 theme_override_constants/margin_bottom = 32
-script = ExtResource("5_nu7vc")
+script = ExtResource("5_ahwul")
 cell_size = Vector2(128, 128)
 
 [node name="IconsField" type="Control" parent="DesktopSkeleton/DesktopIconsField" unique_id=882039910]
@@ -121,7 +121,7 @@ layout_mode = 2
 size_flags_horizontal = 3
 size_flags_vertical = 3
 
-[node name="AudioIcon" parent="DesktopSkeleton/DesktopIconsField/IconsField" unique_id=260247116 instance=ExtResource("19_nu7vc")]
+[node name="AudioIcon" parent="DesktopSkeleton/DesktopIconsField/IconsField" unique_id=260247116 instance=ExtResource("6_vp2j3")]
 layout_mode = 0
 offset_left = 694.0
 offset_top = 17.0
@@ -131,40 +131,40 @@ audio_name = "Audio-000.mp3"
 icon_name = "Audio-000.mp3"
 min_ctf_flags_solved = 1
 
-[node name="AudioIcon2" parent="DesktopSkeleton/DesktopIconsField/IconsField" unique_id=1032329412 instance=ExtResource("19_nu7vc")]
+[node name="AudioIcon2" parent="DesktopSkeleton/DesktopIconsField/IconsField" unique_id=1032329412 instance=ExtResource("6_vp2j3")]
 layout_mode = 0
 offset_left = 1028.0
 offset_top = 366.0
 offset_right = 1136.0
 offset_bottom = 462.0
 audio_name = "Audio-001.mp3"
-audio_file = ExtResource("7_olv04")
+audio_file = ExtResource("7_ujo1l")
 icon_name = "Audio-001.mp3"
 min_ctf_flags_solved = 2
 
-[node name="AudioIcon3" parent="DesktopSkeleton/DesktopIconsField/IconsField" unique_id=1569819684 instance=ExtResource("19_nu7vc")]
+[node name="AudioIcon3" parent="DesktopSkeleton/DesktopIconsField/IconsField" unique_id=1569819684 instance=ExtResource("6_vp2j3")]
 layout_mode = 0
 offset_left = 150.0
 offset_top = 502.0
 offset_right = 258.0
 offset_bottom = 598.0
 audio_name = "Audio-002.mp3"
-audio_file = ExtResource("8_6b82k")
+audio_file = ExtResource("8_j21kp")
 icon_name = "Audio-002.mp3"
 min_ctf_flags_solved = 3
 
-[node name="AudioIcon4" parent="DesktopSkeleton/DesktopIconsField/IconsField" unique_id=1621529987 instance=ExtResource("19_nu7vc")]
+[node name="AudioIcon4" parent="DesktopSkeleton/DesktopIconsField/IconsField" unique_id=1621529987 instance=ExtResource("6_vp2j3")]
 layout_mode = 0
 offset_left = 895.0
 offset_top = 657.0
 offset_right = 1003.0
 offset_bottom = 753.0
 audio_name = "Audio-003.mp3"
-audio_file = ExtResource("9_0muut")
+audio_file = ExtResource("9_56b61")
 icon_name = "Audio-003.mp3"
 min_ctf_flags_solved = 4
 
-[node name="TextReaderIcon" parent="DesktopSkeleton/DesktopIconsField/IconsField" unique_id=945425594 instance=ExtResource("15_t60eu")]
+[node name="TextReaderIcon" parent="DesktopSkeleton/DesktopIconsField/IconsField" unique_id=945425594 instance=ExtResource("10_ndbqf")]
 layout_mode = 1
 offset_left = 589.0
 offset_top = 332.0
@@ -174,7 +174,7 @@ file_path = "res://Resources/Data/CTF/Texts/readme.txt"
 icon_name = "readme.txt"
 display_when_flag_raised = "rerun_the_game"
 
-[node name="TextReaderIcon2" parent="DesktopSkeleton/DesktopIconsField/IconsField" unique_id=2136376269 instance=ExtResource("15_t60eu")]
+[node name="TextReaderIcon2" parent="DesktopSkeleton/DesktopIconsField/IconsField" unique_id=2136376269 instance=ExtResource("10_ndbqf")]
 layout_mode = 1
 offset_left = 824.0
 offset_top = 41.0
@@ -184,7 +184,7 @@ file_path = "res://Resources/Data/CTF/Texts/word.txt"
 icon_name = "word.txt"
 min_ctf_flags_solved = 1
 
-[node name="TextReaderIcon3" parent="DesktopSkeleton/DesktopIconsField/IconsField" unique_id=331728817 instance=ExtResource("15_t60eu")]
+[node name="TextReaderIcon3" parent="DesktopSkeleton/DesktopIconsField/IconsField" unique_id=331728817 instance=ExtResource("10_ndbqf")]
 layout_mode = 1
 offset_left = 1023.0
 offset_top = 212.0
@@ -194,7 +194,7 @@ file_path = "res://Resources/Data/CTF/Texts/favourite.txt"
 icon_name = "favourite.txt"
 min_ctf_flags_solved = 2
 
-[node name="TextReaderIcon4" parent="DesktopSkeleton/DesktopIconsField/IconsField" unique_id=305519293 instance=ExtResource("15_t60eu")]
+[node name="TextReaderIcon4" parent="DesktopSkeleton/DesktopIconsField/IconsField" unique_id=305519293 instance=ExtResource("10_ndbqf")]
 layout_mode = 1
 offset_left = 42.0
 offset_top = 453.0
@@ -204,7 +204,7 @@ file_path = "res://Resources/Data/CTF/Texts/media.txt"
 icon_name = "media.txt"
 min_ctf_flags_solved = 3
 
-[node name="TextReaderIcon5" parent="DesktopSkeleton/DesktopIconsField/IconsField" unique_id=895082748 instance=ExtResource("15_t60eu")]
+[node name="TextReaderIcon5" parent="DesktopSkeleton/DesktopIconsField/IconsField" unique_id=895082748 instance=ExtResource("10_ndbqf")]
 layout_mode = 1
 offset_left = 767.0
 offset_top = 618.0
@@ -214,25 +214,25 @@ file_path = "res://Resources/Data/CTF/Texts/canine.txt"
 icon_name = "canine.txt"
 min_ctf_flags_solved = 4
 
-[node name="DesktopIcon" parent="DesktopSkeleton/DesktopIconsField/IconsField" unique_id=178140045 instance=ExtResource("15_olv04")]
+[node name="DesktopIcon" parent="DesktopSkeleton/DesktopIconsField/IconsField" unique_id=178140045 instance=ExtResource("11_hxtct")]
 layout_mode = 1
 offset_left = -16.0
 offset_top = -12.0
 offset_right = -16.0
 offset_bottom = -12.0
-icon_texture = ExtResource("6_olv04")
+icon_texture = ExtResource("12_vh60h")
 icon_name = "Desktop"
 
-[node name="TrashIcon" parent="DesktopSkeleton/DesktopIconsField/IconsField" unique_id=1990100099 instance=ExtResource("15_olv04")]
+[node name="TrashIcon" parent="DesktopSkeleton/DesktopIconsField/IconsField" unique_id=1990100099 instance=ExtResource("11_hxtct")]
 layout_mode = 1
 offset_left = -22.0
 offset_top = 711.0
 offset_right = 86.0
 offset_bottom = 807.0
-icon_texture = ExtResource("10_kp0gs")
+icon_texture = ExtResource("13_6ayue")
 icon_name = "Trash"
 
-[node name="FileExplorerIcon" parent="DesktopSkeleton/DesktopIconsField/IconsField" unique_id=115547862 instance=ExtResource("16_olv04")]
+[node name="FileExplorerIcon" parent="DesktopSkeleton/DesktopIconsField/IconsField" unique_id=115547862 instance=ExtResource("14_1cdrq")]
 layout_mode = 1
 offset_left = -10.0
 offset_top = 115.0
@@ -240,7 +240,7 @@ offset_right = 98.0
 offset_bottom = 211.0
 display_when_flag_raised = "uploaded_data_to_pc"
 
-[node name="SokobanIcon" parent="DesktopSkeleton/DesktopIconsField/IconsField" unique_id=403003422 instance=ExtResource("15_6b82k")]
+[node name="SokobanIcon" parent="DesktopSkeleton/DesktopIconsField/IconsField" unique_id=403003422 instance=ExtResource("15_cveie")]
 layout_mode = 1
 offset_left = 522.0
 offset_top = 178.0
@@ -248,7 +248,7 @@ offset_right = 630.0
 offset_bottom = 274.0
 display_when_flag_raised = "uploaded_data_to_pc"
 
-[node name="PortalIcon" parent="DesktopSkeleton/DesktopIconsField/IconsField" unique_id=964585422 instance=ExtResource("13_kp0gs")]
+[node name="PortalIcon" parent="DesktopSkeleton/DesktopIconsField/IconsField" unique_id=964585422 instance=ExtResource("16_k6fot")]
 layout_mode = 1
 offset_left = 434.0
 offset_top = 335.0
@@ -277,12 +277,12 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
-texture = ExtResource("18_6b82k")
+texture = ExtResource("17_nd20g")
 expand_mode = 1
 stretch_mode = 5
 
 [node name="StaticSound" type="AudioStreamPlayer" parent="." unique_id=1064130212]
-stream = ExtResource("19_0muut")
+stream = ExtResource("18_7mynf")
 bus = &"SFX"
 
 [connection signal="close_requested" from="." to="." method="_on_close_requested"]

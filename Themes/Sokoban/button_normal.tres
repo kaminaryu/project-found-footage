@@ -1,0 +1,38 @@
+[gd_resource type="Theme" format=3 uid="uid://i2v2pm25qu5s"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_wikt7"]
+bg_color = Color(0.37791896, 0.37791884, 0.37791884, 1)
+corner_radius_top_left = 8
+corner_radius_top_right = 8
+corner_radius_bottom_right = 8
+corner_radius_bottom_left = 8
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_xdt4k"]
+bg_color = Color(0.7, 0.7, 0.7, 1)
+corner_radius_top_left = 8
+corner_radius_top_right = 8
+corner_radius_bottom_right = 8
+corner_radius_bottom_left = 8
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_51103"]
+corner_radius_top_left = 8
+corner_radius_top_right = 8
+corner_radius_bottom_right = 8
+corner_radius_bottom_left = 8
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_q3crq"]
+bg_color = Color(0.5, 0.5, 0.5, 1)
+corner_radius_top_left = 8
+corner_radius_top_right = 8
+corner_radius_bottom_right = 8
+corner_radius_bottom_left = 8
+
+[resource]
+Button/colors/font_color = Color(0, 0, 0, 1)
+Button/colors/font_disabled_color = Color(0, 0, 0, 0.4745098)
+Button/colors/font_hover_color = Color(0, 0, 0, 1)
+Button/colors/font_pressed_color = Color(0, 0, 0, 1)
+Button/styles/disabled = SubResource("StyleBoxFlat_wikt7")
+Button/styles/hover = SubResource("StyleBoxFlat_xdt4k")
+Button/styles/normal = SubResource("StyleBoxFlat_51103")
+Button/styles/pressed = SubResource("StyleBoxFlat_q3crq")
