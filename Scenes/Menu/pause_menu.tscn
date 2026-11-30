@@ -197,6 +197,9 @@ text = "resume"
 [node name="Settings" parent="MarginContainer/VBoxContainer/Buttons" unique_id=595171418 instance=ExtResource("3_mux1j")]
 layout_mode = 2
 
+[node name="Label" parent="MarginContainer/VBoxContainer/Buttons/Settings" index="1" unique_id=1652507557]
+text = "settings"
+
 [node name="Exit" parent="MarginContainer/VBoxContainer/Buttons" unique_id=157554636 instance=ExtResource("3_mux1j")]
 layout_mode = 2
 
@@ -212,7 +215,9 @@ visible = false
 layout_mode = 1
 
 [connection signal="pressed" from="MarginContainer/VBoxContainer/Buttons/Resume/Label" to="." method="_on_resume_pressed"]
+[connection signal="pressed" from="MarginContainer/VBoxContainer/Buttons/Settings/Label" to="." method="_on_settings_pressed"]
 [connection signal="pressed" from="MarginContainer/VBoxContainer/Buttons/Exit/Label" to="." method="_on_exit_pressed"]
 
 [editable path="MarginContainer/VBoxContainer/Buttons/Resume"]
+[editable path="MarginContainer/VBoxContainer/Buttons/Settings"]
 [editable path="MarginContainer/VBoxContainer/Buttons/Exit"]
