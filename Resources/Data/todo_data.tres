@@ -36,7 +36,7 @@ metadata/_custom_type_script = "uid://b2dro6hkki0ke"
 
 [sub_resource type="Resource" id="Resource_pud25"]
 script = ExtResource("3_subtask")
-text = "Inspect the phone [Tab]"
+text = "Inspect the phone [{use_phone}]"
 flag = "phone_opened"
 metadata/_custom_type_script = "uid://dmklceuvapesk"
 

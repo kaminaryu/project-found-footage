@@ -58,7 +58,13 @@ func get_action_key_label(action: StringName) -> String:
 
 	return " / ".join(labels)
 
-
+## Swasp {action_name}  in a text for that action's current key for example {use_phone} -> tab
+func fill_keys(text: String) -> String:
+	for action in InputMap.get_actions():
+		var placeholder := "{%s}" % action
+		if placeholder in text:
+			text = text.replace(placeholder, get_action_key_label(action))
+	return text
 func set_binding(action: StringName, event: InputEvent) -> void:
 	if event == null or not InputMap.has_action(action):
 		return

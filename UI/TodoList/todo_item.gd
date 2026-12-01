@@ -13,6 +13,8 @@ var completed := false
 
 var _text := ""
 
+func _ready() -> void:
+	KeybindSettings.bindings_changed.connect(_apply_state)
 
 func setup(text: String, task_flag: GameFlags.Id, done: bool) -> void:
 	_text = text
@@ -40,7 +42,7 @@ func _apply_state() -> void:
 
 
 func _format_text() -> String:
-	var escaped := _text.replace("[", "[lb]")
+	var escaped := KeybindSettings.fill_keys(_text).replace("[", "[lb]")
 
 	if completed:
 		return "[s][color=#%s]%s[/color][/s]" % [DIM_COLOR.to_html(false), escaped]

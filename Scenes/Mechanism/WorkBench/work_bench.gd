@@ -36,6 +36,7 @@ func _ready() -> void :
 	_update_exit_hints()
 	_update_scraps()
 	FlagHandler.flag_raised.connect(_on_flag_raised)
+	KeybindSettings.bindings_changed.connect(_update_exit_hints)
 	selected_object_container.child_exiting_tree.connect(_on_selected_object_left)
 
 	if (start_inactive) :

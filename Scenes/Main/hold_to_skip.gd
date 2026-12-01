@@ -13,8 +13,12 @@ var _held := 0.0 #to keep track how long the player has held the button
 var _done := false #Initial flag , it will return true once the player held long enough
 
 func _ready () -> void:
-	_hint.text = "HOLD %s TO SKIP" % KeybindSettings.get_action_key_label(&"skip_cutscene").to_upper()
+	_update_hint()
+	KeybindSettings.bindings_changed.connect(_update_hint)
 	hide() #at first the progress bar will hide
+
+func _update_hint() -> void:
+	_hint.text = "HOLD %s TO SKIP" % KeybindSettings.get_action_key_label(&"skip_cutscene").to_upper()
 
 func _process(delta:float) -> void:
 	if not visible or _done:

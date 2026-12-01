@@ -109,8 +109,10 @@ var _scare_tick := 0.0
 var _screaming := false
 var _window_home := Vector2i.ZERO
 
-
+@onready var _hint_text: String = $Hint.text
 func _ready() -> void:
+	_update_hint()
+	KeybindSettings.bindings_changed.connect(_update_hint)
 	_data = _load_data()
 	for sms: Dictionary in _sms_received:   # texts that already arrived earlier in the game
 		_put_sms_in_inbox(sms)
@@ -140,7 +142,8 @@ func _ready() -> void:
 	else:
 		_play_boot()
 
-
+func _update_hint() -> void:
+	$Hint.text = KeybindSettings.fill_keys(_hint_text).to_upper()
 func _process(delta: float) -> void:
 	_warm_next_photo()
 	_clock += delta
