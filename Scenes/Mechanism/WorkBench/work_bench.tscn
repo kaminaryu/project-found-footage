@@ -9,6 +9,7 @@
 [ext_resource type="FontFile" uid="uid://bldyuen4eb8l2" path="res://Assets/Fonts/VCR_OSD_MONO_1.001.ttf" id="8_6kq4i"]
 [ext_resource type="PackedScene" uid="uid://bpcbf3u5tmarx" path="res://Helpers/sfx_player.tscn" id="8_ion0l"]
 [ext_resource type="AudioStream" uid="uid://b68aam1evi66i" path="res://Assets/Audios/SFX/Workbench/item_pick.mp3" id="9_drvdr"]
+[ext_resource type="PackedScene" path="res://Objects/Cleaning/brush.tscn" id="10_brush"]
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_4wdbe"]
 albedo_color = Color(0.9802256, 0.4903891, 0.10155138, 1)
@@ -77,6 +78,8 @@ transform = Transform3D(-4.82963, 0.016441096, 1.2939912, 1.2541548, -1.1730671,
 
 [node name="FloppyDisk" parent="PlacedObjects" unique_id=830575782 instance=ExtResource("6_5b40s")]
 transform = Transform3D(2, 0, 0, 0, -0.9606457, -1.7541835, 0, 1.7541835, -0.9606457, 0, 1.2017231, -0.015268624)
+
+[node name="Brush" parent="." instance=ExtResource("10_brush")]
 
 [node name="Table" type="MeshInstance3D" parent="." unique_id=1884373960]
 transform = Transform3D(5.3998747, 0.0044851, 0.015369012, -0.028084768, 0.01752994, 2.9994984, 0.023730595, -0.99983627, 0.052658577, 0, 0, -2.4992363)

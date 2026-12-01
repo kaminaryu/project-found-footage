@@ -1,0 +1,41 @@
+[gd_scene format=3 uid="uid://oaph3ar88b7"]
+
+[ext_resource type="Script" uid="uid://k2kmad7dmfaj" path="res://Objects/Cleaning/brush.gd" id="1_brush"]
+[ext_resource type="PackedScene" uid="uid://r2vnnfthjdg0" path="res://Assets/Models/Tools/toothbrush.glb" id="2_1squc"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_handle"]
+albedo_color = Color(0.36, 0.22, 0.12, 1)
+roughness = 0.8
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_handle"]
+material = SubResource("StandardMaterial3D_handle")
+top_radius = 0.08
+bottom_radius = 0.12
+height = 0.9
+radial_segments = 8
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_bristles"]
+albedo_color = Color(0.85, 0.7, 0.35, 1)
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_bristles"]
+material = SubResource("StandardMaterial3D_bristles")
+top_radius = 0.14
+bottom_radius = 0.2
+height = 0.25
+radial_segments = 8
+
+[node name="Brush" type="Node3D" unique_id=1469050244]
+script = ExtResource("1_brush")
+
+[node name="toothbrush2" parent="." unique_id=755457129 instance=ExtResource("2_1squc")]
+transform = Transform3D(-2, -1.5285484e-14, -1.7484555e-07, 6.2859336e-08, -1.8662798, -0.7190268, -1.6315535e-07, -0.7190268, 1.8662798, 0, -0.026022255, 1.0211796)
+
+[node name="Handle" type="MeshInstance3D" parent="." unique_id=1403687839]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5764608, 0)
+visible = false
+mesh = SubResource("CylinderMesh_handle")
+
+[node name="Bristles" type="MeshInstance3D" parent="." unique_id=1406607558]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.0125, 0)
+visible = false
+mesh = SubResource("CylinderMesh_bristles")
