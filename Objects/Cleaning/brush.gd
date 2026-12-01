@@ -4,18 +4,15 @@ extends Node3D
 const CLEAN_BUTTON := MOUSE_BUTTON_RIGHT
 const CLEAN_RADIUS := 0.03
 const RAY_LENGTH := 1000.0
-const SURFACE_OFFSET := 0.01
+const SURFACE_OFFSET := 0.001
 
 var _cleaning := false
 var _last_mouse_pos := Vector2(-1, -1)
-
-@onready var _bristles: MeshInstance3D = $Bristles
 
 
 func _ready() -> void :
 	set_process(false)
 	visible = false
-	_apply_clean_radius()
 
 func _unhandled_input(event: InputEvent) -> void :
 	if (get_viewport().gui_get_hovered_control() != null) :
@@ -81,7 +78,27 @@ func _clean_at(mouse_pos: Vector2) -> void :
 	if (cleanable != null) :
 		cleanable.erase_at(hit.position, CLEAN_RADIUS)
 
-	global_position = hit.position + hit.normal * SURFACE_OFFSET
+	_place_on_surface(hit.position, hit.normal, camera)
+
+
+func _place_on_surface(surface_position: Vector3, surface_normal: Vector3, camera: Camera3D) -> void :
+	var up := surface_normal.normalized()
+	var handle_dir := camera.global_transform.basis.y
+	handle_dir -= up * handle_dir.dot(up)
+
+	if (handle_dir.length_squared() < 0.0001) :
+		handle_dir = camera.global_transform.basis.z
+		handle_dir -= up * handle_dir.dot(up)
+
+	if (handle_dir.length_squared() < 0.0001) :
+		handle_dir = up.cross(Vector3.UP)
+
+	if (handle_dir.length_squared() < 0.0001) :
+		handle_dir = up.cross(Vector3.RIGHT)
+
+	handle_dir = handle_dir.normalized()
+	var basis := Basis(up.cross(handle_dir), up, handle_dir)
+	global_transform = Transform3D(basis, surface_position + up * SURFACE_OFFSET)
 
 
 func _find_cleanable(node: Node) -> Cleanable :
@@ -92,10 +109,3 @@ func _find_cleanable(node: Node) -> Cleanable :
 		node = node.get_parent()
 
 	return null
-
-
-func _apply_clean_radius() -> void :
-	var mesh := _bristles.mesh as CylinderMesh
-
-	if (mesh == null or mesh.bottom_radius <= 0.0) :
-		return

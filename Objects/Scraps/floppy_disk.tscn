@@ -10,7 +10,6 @@ size = Vector3(0.6065674, 0.03993225, 0.650177)
 [node name="FloppyDisk" type="MeshInstance3D" unique_id=830575782]
 script = ExtResource("4_clean")
 clean_flag = "cleaned_floppy"
-clean_hint = "Floppy disk cleaned."
 
 [node name="floppy disk" parent="." unique_id=1712711645 instance=ExtResource("1_m88tl")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.6869148, -0.8413781, 0.97523403)
