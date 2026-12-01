@@ -47,6 +47,7 @@
 [ext_resource type="AudioStream" uid="uid://cmbxobrc8ivj6" path="res://Assets/Audios/SFX/Ambience/DoorCreaking.mp3" id="45_ipvlp"]
 [ext_resource type="AudioStream" uid="uid://6fkd80lfu2eh" path="res://Assets/Audios/SFX/Ambience/LoudThunder.mp3" id="46_tnj2e"]
 [ext_resource type="AudioStream" uid="uid://8h8idsp8ae7g" path="res://Assets/Audios/SFX/Ambience/WalkingOnDirt.mp3" id="47_wfy3x"]
+[ext_resource type="PackedScene" uid="uid://dcbmakn6ni5eh" path="res://Objects/ObjectiveGlow/objective_glow.tscn" id="48_oa5sn"]
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_8lxj2"]
 resource_name = "CounterTop"
@@ -1952,6 +1953,31 @@ volume_db = -5.0
 [node name="WalkingOnDirt" parent="RandomAssSFX/SFXList" unique_id=1907333621 instance=ExtResource("13_yjbsp")]
 audio_stream = ExtResource("47_wfy3x")
 volume_db = 10.0
+
+[node name="ObjectiveGlows" type="Node3D" parent="." unique_id=55351867]
+
+[node name="BoxGlow" parent="ObjectiveGlows" unique_id=1866263265 instance=ExtResource("48_oa5sn")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6.3, 0.8, -0.93)
+amount = 6
+emission_box_extents = Vector3(0.7, 0.6, 0.65)
+steps = Array[String](["scrap_collected"])
+
+[node name="WorkbenchGlow" parent="ObjectiveGlows" unique_id=1391546151 instance=ExtResource("48_oa5sn")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.83, 1.3, 1.5)
+emission_box_extents = Vector3(1.4, 0.6, 0.8)
+steps = Array[String](["workbench_opened", "extracted_memcard", "fixed_phone"])
+
+[node name="PcGlow" parent="ObjectiveGlows" unique_id=1319247601 instance=ExtResource("48_oa5sn")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.95, 1.25, 10.35)
+amount = 6
+emission_box_extents = Vector3(0.3, 0.45, 0.35)
+steps = Array[String](["uploaded_data_to_pc"])
+
+[node name="MonitorGlow" parent="ObjectiveGlows" unique_id=1785582086 instance=ExtResource("48_oa5sn")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.1, 1.3, 10.3)
+amount = 6
+emission_box_extents = Vector3(0.6, 0.45, 0.5)
+steps = Array[String](["sokoban_completed"])
 
 [connection signal="finished" from="Radio/AudioStreamPlayer" to="Radio" method="_on_audio_stream_player_finished"]
 [connection signal="body_exited" from="BeanBag/BeanBagArea" to="BeanBag" method="_on_bean_bag_area_body_exited"]

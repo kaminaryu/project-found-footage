@@ -1,0 +1,42 @@
+[gd_scene format=3 uid="uid://dcbmakn6ni5eh"]
+
+[ext_resource type="Script" uid="uid://biqtf7qqcqfsp" path="res://Objects/ObjectiveGlow/objective_glow.gd" id="1_hw3ol"]
+[ext_resource type="Resource" uid="uid://chymbebf8pogw" path="res://Resources/Data/todo_data.tres" id="2_26kdr"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_7vs8n"]
+transparency = 1
+blend_mode = 1
+shading_mode = 0
+disable_fog = true
+vertex_color_use_as_albedo = true
+albedo_color = Color(1, 1, 1, 0.14901961)
+billboard_mode = 3
+particles_anim_h_frames = 1
+particles_anim_v_frames = 1
+particles_anim_loop = false
+
+[sub_resource type="QuadMesh" id="QuadMesh_66p4x"]
+material = SubResource("StandardMaterial3D_7vs8n")
+size = Vector2(0.06, 0.06)
+
+[sub_resource type="Gradient" id="Gradient_i7tpg"]
+offsets = PackedFloat32Array(0, 0.1875, 0.78515625, 1)
+colors = PackedColorArray(1, 1, 1, 0, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 0)
+
+[node name="ObjectiveGlow" type="CPUParticles3D" unique_id=1866263265]
+cast_shadow = 0
+amount = 12
+lifetime = 4.0
+lifetime_randomness = 0.4
+mesh = SubResource("QuadMesh_66p4x")
+emission_shape = 3
+emission_box_extents = Vector3(0.5, 0.5, 0.5)
+direction = Vector3(0, 1, 0)
+spread = 60.0
+gravity = Vector3(0, 0.02, 0)
+initial_velocity_min = 0.03
+initial_velocity_max = 0.12
+scale_amount_min = 0.6
+color_ramp = SubResource("Gradient_i7tpg")
+script = ExtResource("1_hw3ol")
+objectives = ExtResource("2_26kdr")

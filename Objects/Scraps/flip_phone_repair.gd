@@ -6,7 +6,8 @@ extends Node3D
 
 func _ready() -> void :
 	battery_slot.part_attached.connect(_on_part_attached)
-	cover_slot.part_attached.connect(_on_part_attached)
+	cover_slot.part_attached.connect(_on_cover_attached)
+	FlagHandler.lower_flag(GameFlags.Id.PHONE_COVER_OPEN)
 	if(FlagHandler.is_flag_raised(GameFlags.Id.FIXED_PHONE)):
 		queue_free() 
 
@@ -14,7 +15,10 @@ func _ready() -> void :
 func _on_part_attached(_part: Node3D) -> void :
 	_check_fixed()
 
-
+func _on_cover_attached(_part:Node3D) -> void:
+	FlagHandler.lower_flag(GameFlags.Id.PHONE_COVER_OPEN)
+	_check_fixed()
+	
 func _check_fixed() -> void :
 	var battery := battery_slot.find_attached_part()
 	var cover := cover_slot.find_attached_part()

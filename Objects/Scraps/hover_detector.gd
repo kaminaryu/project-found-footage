@@ -6,7 +6,11 @@ extends StaticBody3D
 
 func _ready() -> void :
 	add_to_group("hover_detectors")
+	_update_label()
+	KeybindSettings.bindings_changed.connect(_update_label)
 
+
+func _update_label() -> void :
 	if (hover_label != null) :
 		var object := get_parent() as Node3D
 
