@@ -10,6 +10,7 @@
 [ext_resource type="Texture2D" uid="uid://cxnk362gwhsiq" path="res://Assets/Photos/TwinTowers.jpg" id="6_lug1x"]
 [ext_resource type="Texture2D" uid="uid://c7mnfsr173paf" path="res://Assets/Photos/house_new_final.png" id="7_lug1x"]
 [ext_resource type="Shader" uid="uid://ducjrp6x5w5wc" path="res://UI/Mechanism/PhotoEditor/photo_filter.gdshader" id="8_57x68"]
+[ext_resource type="Script" uid="uid://341rx2s3atho" path="res://Scenes/Mechanism/Desktop/window_resize_handle.gd" id="11_4l8iu"]
 
 [sub_resource type="Resource" id="Resource_6si4i"]
 script = ExtResource("2_v7s4r")
@@ -67,10 +68,11 @@ oversampling_override = 1.0
 title = "PhotoLab 2.1"
 initial_position = 1
 size = Vector2i(1000, 720)
-unresizable = true
 borderless = true
 always_on_top = true
 sharp_corners = true
+min_size = Vector2i(720, 480)
+max_size = Vector2i(1280, 960)
 script = ExtResource("1_1wgmq")
 photos = Array[ExtResource("2_v7s4r")]([SubResource("Resource_6si4i"), SubResource("Resource_lug1x"), SubResource("Resource_b5rbi"), SubResource("Resource_4l8iu"), SubResource("Resource_07njj")])
 
@@ -230,11 +232,11 @@ layout_mode = 2
 theme_override_constants/separation = 0
 
 [node name="NormalTab" type="Button" parent="AppWindow/Layout/BodyMargin/Body/RightSide/AnalysisPanel/AnalysisBody/AnalysisStack/FilterTabs" unique_id=2081953494]
-mouse_default_cursor_shape = 2
 unique_name_in_owner = true
 layout_mode = 2
 size_flags_horizontal = 3
 focus_mode = 0
+mouse_default_cursor_shape = 2
 theme_type_variation = &"FilterTab"
 toggle_mode = true
 button_pressed = true
@@ -242,44 +244,44 @@ button_group = SubResource("ButtonGroup_mdygd")
 text = "Normal"
 
 [node name="GrayscaleTab" type="Button" parent="AppWindow/Layout/BodyMargin/Body/RightSide/AnalysisPanel/AnalysisBody/AnalysisStack/FilterTabs" unique_id=1200491629]
-mouse_default_cursor_shape = 2
 unique_name_in_owner = true
 layout_mode = 2
 size_flags_horizontal = 3
 focus_mode = 0
+mouse_default_cursor_shape = 2
 theme_type_variation = &"FilterTab"
 toggle_mode = true
 button_group = SubResource("ButtonGroup_mdygd")
 text = "Grayscale"
 
 [node name="NegativeTab" type="Button" parent="AppWindow/Layout/BodyMargin/Body/RightSide/AnalysisPanel/AnalysisBody/AnalysisStack/FilterTabs" unique_id=2083060452]
-mouse_default_cursor_shape = 2
 unique_name_in_owner = true
 layout_mode = 2
 size_flags_horizontal = 3
 focus_mode = 0
+mouse_default_cursor_shape = 2
 theme_type_variation = &"FilterTab"
 toggle_mode = true
 button_group = SubResource("ButtonGroup_mdygd")
 text = "Negative"
 
 [node name="SepiaTab" type="Button" parent="AppWindow/Layout/BodyMargin/Body/RightSide/AnalysisPanel/AnalysisBody/AnalysisStack/FilterTabs" unique_id=1332559809]
-mouse_default_cursor_shape = 2
 unique_name_in_owner = true
 layout_mode = 2
 size_flags_horizontal = 3
 focus_mode = 0
+mouse_default_cursor_shape = 2
 theme_type_variation = &"FilterTab"
 toggle_mode = true
 button_group = SubResource("ButtonGroup_mdygd")
 text = "Sepia"
 
 [node name="BlurTab" type="Button" parent="AppWindow/Layout/BodyMargin/Body/RightSide/AnalysisPanel/AnalysisBody/AnalysisStack/FilterTabs" unique_id=621271207]
-mouse_default_cursor_shape = 2
 unique_name_in_owner = true
 layout_mode = 2
 size_flags_horizontal = 3
 focus_mode = 0
+mouse_default_cursor_shape = 2
 theme_type_variation = &"FilterTab"
 toggle_mode = true
 button_group = SubResource("ButtonGroup_mdygd")
@@ -348,22 +350,22 @@ max_value = 1.0
 step = 0.01
 
 [node name="GuideButton" type="Button" parent="AppWindow/Layout/BodyMargin/Body/RightSide/AnalysisPanel/AnalysisBody/AnalysisStack/ControlsMargin/Controls" unique_id=847300475]
-mouse_default_cursor_shape = 2
 unique_name_in_owner = true
 custom_minimum_size = Vector2(96, 30)
 layout_mode = 2
 size_flags_vertical = 4
 focus_mode = 0
+mouse_default_cursor_shape = 2
 theme_type_variation = &"GuideButton"
 text = "GUIDE"
 
 [node name="ResetButton" type="Button" parent="AppWindow/Layout/BodyMargin/Body/RightSide/AnalysisPanel/AnalysisBody/AnalysisStack/ControlsMargin/Controls" unique_id=514020966]
-mouse_default_cursor_shape = 2
 unique_name_in_owner = true
 custom_minimum_size = Vector2(96, 30)
 layout_mode = 2
 size_flags_vertical = 4
 focus_mode = 0
+mouse_default_cursor_shape = 2
 theme_type_variation = &"GuideButton"
 text = "RESET"
 
@@ -400,6 +402,42 @@ Filters change the whole look of the photo.
 [color=#ffd27f]Double-click[/color] – see the whole photo again[/ul]
 
 [i]Hint: Play around to reveal the secret behind the image![/i]"
+
+[node name="ResizeRight" type="Control" parent="." unique_id=89989341]
+layout_mode = 3
+anchor_left = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -6.0
+offset_bottom = -16.0
+mouse_default_cursor_shape = 10
+script = ExtResource("11_4l8iu")
+metadata/_custom_type_script = "uid://341rx2s3atho"
+
+[node name="ResizeBottom" type="Control" parent="." unique_id=2019241326]
+layout_mode = 3
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_top = -6.0
+offset_right = -16.0
+mouse_default_cursor_shape = 9
+script = ExtResource("11_4l8iu")
+edge = 6
+metadata/_custom_type_script = "uid://341rx2s3atho"
+
+[node name="ResizeCorner" type="Control" parent="." unique_id=1277610307]
+layout_mode = 3
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -16.0
+offset_top = -16.0
+mouse_default_cursor_shape = 12
+script = ExtResource("11_4l8iu")
+edge = 7
+metadata/_custom_type_script = "uid://341rx2s3atho"
 
 [connection signal="close_requested" from="." to="." method="_on_close_requested"]
 [connection signal="close_pressed" from="AppWindow/Layout/TopBar" to="." method="_on_close_pressed"]
