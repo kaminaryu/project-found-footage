@@ -21,6 +21,12 @@ func raise_flag(flag: GameFlags.Id) -> void:
 	_save_flags()
 	flag_raised.emit(flag)
 
+func lower_flag(flag: GameFlags.Id) -> void:
+	if not _raised_flags.has(flag):
+		return
+	
+	_raised_flags.erase(flag)
+	_save_flags()
 
 func is_flag_raised(flag: GameFlags.Id) -> bool:
 	return flag != GameFlags.Id.NONE and _raised_flags.has(flag)

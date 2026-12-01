@@ -6,6 +6,7 @@ signal part_attached(part: Node3D)
 
 @export var accepted_type: StringName
 @export var extraction_flag: String = GameFlags.NONE_ID
+@export var required_flag: String = GameFlags.NONE_ID
 
 var attached_part: Node3D
 var attached_transform := Transform3D.IDENTITY
@@ -64,6 +65,9 @@ func is_owner_selected() -> bool :
 func can_accept(mesh: Node3D) -> bool :
 	if (accepted_type == &"") :
 		return false
+	var needed := GameFlags.from_id(required_flag)
+	if (needed != GameFlags.Id.NONE and not FlagHandler.is_flag_raised(needed)):
+		return false
 
 	if (attached_part != null and is_instance_valid(attached_part) and attached_part.get_parent() == self) :
 		return false
@@ -95,4 +99,4 @@ func _on_child_exiting(node: Node) -> void :
 
 
 func _validate_property(property: Dictionary) -> void:
-	GameFlags.apply_editor_hint(property, ["extraction_flag"])
+	GameFlags.apply_editor_hint(property, ["extraction_flag", "required_flag"])
